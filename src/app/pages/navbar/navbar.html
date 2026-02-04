@@ -1,0 +1,22 @@
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/logo.png" alt="First Step Logo" class="logo" />
+  </div>
+
+  <div class="nav-right">
+    <nav>
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">หน้าหลัก</a>
+      <a routerLink="/search-job" routerLinkActive="active">ค้นหางาน</a>
+      <a routerLink="/profile" routerLinkActive="active">โปรไฟล์</a>
+      <a routerLink="/companies" routerLinkActive="active">บริษัทที่น่าสนใจ</a>
+    </nav>
+
+    <div class="login-dropdown">
+      <button class="btn-login" (click)="toggleDropdown()">เข้าสู่ระบบ ▼</button>
+      <div class="dropdown-menu" *ngIf="showDropdown">
+        <a routerLink="/login-student" (click)="closeDropdown()">นักศึกษา</a>
+        <a routerLink="/login-company" (click)="closeDropdown()">ผู้ประกอบการ</a>
+      </div>
+    </div>
+  </div>
+</header>

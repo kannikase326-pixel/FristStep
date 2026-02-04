@@ -1,0 +1,95 @@
+.navbar {
+  background-color: #5b2e91;
+  color: white;
+  padding: 6px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* 👈 ชิดด้านล่าง */
+  border-bottom: 5px solid #c3a3e8; /* 👈 เส้นม่วงอ่อน */
+  height: 70px; /* เพิ่มความสูงให้ดูเต็ม */
+}
+
+/* โลโก้ซ้าย */
+.nav-left {
+  display: flex;
+  align-items: flex-end; /* 👈 ชิดล่างเหมือนกัน */
+}
+
+.logo {
+  height: 55px; /* ใหญ่ขึ้นนิด */
+  margin-right: 40px;
+}
+
+/* 🔹 เมนูฝั่งขวา */
+.nav-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 50px;
+}
+
+/* 🔹 เมนูข้อความ */
+nav {
+  display: flex;
+  align-items: flex-end;
+  gap: 45px;
+}
+
+.navbar nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px; /* ตัวใหญ่ขึ้นนิด */
+  padding-bottom: 8px;
+}
+
+.navbar nav a.active {
+  font-weight: 700;
+  border-bottom: 3px solid #ffb7c5;
+  padding-bottom: 5px;
+}
+
+/* ปุ่มเข้าสู่ระบบ */
+.btn-login {
+  background: white;
+  color: #5b2e91;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 16px;
+}
+
+.btn-login:hover {
+  background: #ede9f7;
+}
+
+/* dropdown */
+.login-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.dropdown-menu a {
+  color: #5b2e91;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  font-weight: 500;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f2e9fb;
+}

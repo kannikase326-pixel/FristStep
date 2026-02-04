@@ -1,0 +1,78 @@
+<app-navbar></app-navbar>
+
+<div class="home-page">
+  <!-- ===== Search Section ===== -->
+  <section class="search-section">
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="พิมพ์ตำแหน่งงาน หรือชื่อบริษัท"
+      />
+
+      <select class="dropdown-select">
+        <option selected>เลือกประเภทงาน</option>
+        <option>Programmer</option>
+        <option>Graphic Design</option>
+        <option>Marketing</option>
+      </select>
+
+      <select class="dropdown-select">
+        <option selected>พิมพ์ที่ตั้ง จังหวัดหรือภูมิภาค</option>
+        <option>กรุงเทพมหานคร</option>
+        <option>เชียงใหม่</option>
+        <option>ขอนแก่น</option>
+      </select>
+
+      <button class="btn-search">ค้นหางาน</button>
+    </div>
+  </section>
+
+  <!-- ===== Featured Companies ===== -->
+<section class="section company-featured">
+  <h3>บริษัทแนะนำ</h3>
+  <div class="company-list">
+    <div class="company-card" *ngFor="let company of featuredCompanies">
+      <img [src]="company.logo" alt="{{ company.name }}" />
+      <p>{{ company.name }}</p>  <!-- ✅ เพิ่มบรรทัดนี้ -->
+    </div>
+  </div>
+</section>
+
+
+  <!-- ===== Internship Companies ===== -->
+  <section class="section internship">
+    <h3>บริษัทที่เปิดรับนักศึกษาฝึกงาน</h3>
+    <div class="internship-list">
+      <div class="intern-card" *ngFor="let job of internshipJobs">
+        <div class="left">
+          <img [src]="job.logo" alt="{{ job.company }}" />
+          <div class="info">
+            <p class="job-title">นักศึกษาฝึกงาน</p>
+            <h4>{{ job.company }}</h4>
+            <ul>
+              <li *ngFor="let pos of job.positions">{{ pos }}</li>
+            </ul>
+          </div>
+        </div>
+        <button class="btn-detail">อ่านรายละเอียดงาน</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Hot Tags ===== -->
+  <section class="tags-section">
+    <h3>คำค้นหายอดฮิต</h3>
+    <div class="tags">
+      <span *ngFor="let tag of tags">{{ tag }}</span>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <h4>เริ่มต้นอนาคตไปกับ First Step</h4>
+    <p>
+      แพลตฟอร์มหางานและฝึกงานสำหรับนักศึกษา ที่ช่วยเชื่อมโยงคุณกับบริษัทชั้นนำทั่วประเทศ
+    </p>
+  </footer>
+</div>

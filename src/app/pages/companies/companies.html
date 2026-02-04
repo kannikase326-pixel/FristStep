@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+
+<div class="companies-page">
+<!-- ===== Search Section ===== -->
+<div class="search-bg">
+  <section class="search-section">
+    <h3>ค้นหาบริษัทที่ใช่สำหรับคุณ</h3>
+    <p>ทุกสิ่งที่คุณควรรู้เกี่ยวกับหลากหลายบริษัท รวมไว้ในที่เดียว</p>
+    <div class="search-bar">
+  <i class="fas fa-search"></i>
+  <input type="text" placeholder="ค้นหาด้วยชื่อบริษัท" />
+</div>
+  </section>
+</div>
+<!-- ===== Featured Companies ===== -->
+<section class="section featured">
+  <div class="section-header">
+    <div>
+      <h3>ดูรายชื่อบริษัท</h3>
+      <p>
+        เรียนรู้เพิ่มเติมเกี่ยวกับตำแหน่งงานใหม่ รีวิว วัฒนธรรมองค์กร สิทธิประโยชน์และสวัสดิการ
+      </p>
+    </div>
+    <button class="btn-more">
+      ✏️ เขียนรีวิว
+    </button>
+  </div>
+
+  <div class="scroll-wrapper">
+    <button class="arrow left" (click)="scrollLeft()">&#10094;</button>
+
+    <div class="company-scroll" #scrollContainer>
+      <div class="company-card" *ngFor="let company of featuredCompanies">
+        <img [src]="company.logo" alt="{{ company.name }}" />
+        <p class="name">{{ company.name }}</p>
+        <span class="jobs">{{ company.jobs }} ประกาศงาน</span>
+      </div>
+    </div>
+
+    <button class="arrow right" (click)="scrollRight()">&#10095;</button>
+  </div>
+</section>
+
+<!-- ===== บริษัทที่เป็นที่นิยม ===== -->
+<section class="section popular">
+  <h3>บริษัทที่เป็นที่นิยม</h3>
+
+  <div class="company-list">
+    <div class="company-item" *ngFor="let company of popularCompanies">
+      <div class="popular-card">
+        <div class="logo">
+          <img [src]="company.logo" alt="{{ company.name }}" />
+        </div>
+
+        <div class="details">
+          <h4>{{ company.name }}</h4>
+          <p>มี {{ company.reviews }} รีวิว</p>
+          <div class="info">
+            <span> รายได้</span>
+            <span> Q & A</span>
+            <span> งานที่เปิด</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section: รายชื่อบริษัทพร้อม Rating -->
+<section class="section company-directory">
+  <h3>รายชื่อบริษัททั้งหมด</h3>
+  <div class="company-grid">
+    <div class="company-item" *ngFor="let company of allCompanies">
+      <span class="company-name">{{ company.name }}</span>
+      <span class="rating">
+        <span *ngFor="let star of [].constructor(company.rating)">⭐</span>
+      </span>
+      <span class="score">{{ company.rating }}</span>
+    </div>
+  </div>
+</section>
+</div>

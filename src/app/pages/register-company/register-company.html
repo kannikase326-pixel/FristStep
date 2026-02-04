@@ -1,0 +1,175 @@
+<div class="register-page">
+  <div class="bg-image"></div>
+  <div class="overlay"></div>
+
+  <div class="left-side">
+    <img src="assets/logo.png" alt="FirstStep Logo" class="logo" />
+  </div>
+
+  <div class="register-box">
+    <h2>ลงประกาศรับสมัครงานเพื่อให้ผู้ประกอบการได้ประกาศงาน</h2>
+    <h3>สำหรับผู้ประกอบการเท่านั้น</h3>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <!-- ชื่อผู้ใช้ -->
+      <div class="form-group">
+        <label>ชื่อผู้ใช้งาน :</label>
+        <i class="fa fa-user"></i>
+        <input
+          type="text"
+          placeholder="ชื่อผู้ใช้งาน"
+          name="username"
+          [(ngModel)]="formData.username"
+          required
+        />
+      </div>
+
+      <!-- รหัสผ่าน -->
+      <div class="form-group">
+        <label>รหัสผ่าน :</label>
+        <i class="fa fa-lock"></i>
+        <input
+          type="password"
+          placeholder="รหัสผ่าน"
+          name="password"
+          [(ngModel)]="formData.password"
+          required
+        />
+      </div>
+
+      <!-- เงื่อนไขรหัสผ่าน -->
+      <ul class="password-rules">
+        <li>
+          <label class="circle-checkbox">
+            <input type="checkbox" disabled [checked]="formData.password.length >= 8 && formData.password.length <= 32" />
+            <span class="checkmark"></span>
+            รหัสผ่านต้องมีความยาว 8 - 32 หลัก
+          </label>
+        </li>
+        <li>
+          <label class="circle-checkbox">
+            <input type="checkbox" disabled [checked]="hasUpperLower(formData.password)" />
+            <span class="checkmark"></span>
+            ต้องมีตัวพิมพ์ใหญ่และตัวพิมพ์เล็ก
+          </label>
+        </li>
+        <li>
+          <label class="circle-checkbox">
+            <input type="checkbox" disabled [checked]="hasNumber(formData.password)" />
+            <span class="checkmark"></span>
+            ต้องมีตัวเลขอย่างน้อยหนึ่งตัว
+          </label>
+        </li>
+        <li>
+          <label class="circle-checkbox">
+            <input type="checkbox" disabled [checked]="hasSpecial(formData.password)" />
+            <span class="checkmark"></span>
+            ต้องมีอักขระพิเศษอย่างน้อยหนึ่งตัว เช่น @ # $ %
+          </label>
+        </li>
+      </ul>
+
+      <!-- ยืนยันรหัสผ่าน -->
+      <div class="form-group">
+        <label>ยืนยันรหัสผ่าน :</label>
+        <i class="fa fa-lock"></i>
+        <input
+          type="password"
+          placeholder="ยืนยันรหัสผ่าน"
+          name="confirmPassword"
+          [(ngModel)]="formData.confirmPassword"
+          required
+        />
+      </div>
+
+      <!-- ข้อมูลบริษัท -->
+      <h4 class="section-title">ข้อมูลบริษัท</h4>
+
+      <div class="form-group">
+        <label>บริษัท :</label>
+        <i class="fa fa-building"></i>
+        <input
+          type="text"
+          placeholder="ระบุชื่อบริษัท"
+          name="companyName"
+          [(ngModel)]="formData.companyName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>ประเภทบริษัท :</label>
+        <i class="fa fa-briefcase"></i>
+        <input
+          type="text"
+          placeholder="ระบุประเภทธุรกิจ"
+          name="companyType"
+          [(ngModel)]="formData.companyType"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>ที่อยู่บริษัท :</label>
+        <i class="fa fa-map-marker-alt"></i>
+        <input
+          type="text"
+          placeholder="ระบุที่อยู่บริษัท"
+          name="companyAddress"
+          [(ngModel)]="formData.companyAddress"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>เบอร์ติดต่อ :</label>
+        <i class="fa fa-phone"></i>
+        <input
+          type="tel"
+          placeholder="ระบุเบอร์โทรศัพท์"
+          name="phone"
+          [(ngModel)]="formData.phone"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>อีเมล :</label>
+        <i class="fa fa-envelope"></i>
+        <input
+          type="email"
+          placeholder="อีเมล"
+          name="email"
+          [(ngModel)]="formData.email"
+          required
+        />
+      </div>
+
+      <!-- เงื่อนไขการสมัคร -->
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" name="agree1" [(ngModel)]="formData.agree1" />
+          ฉันยอมรับ การเป็นสมาชิกผู้สมัครงานทุกประเภท
+        </label>
+
+        <label>
+          <input type="checkbox" name="agree2" [(ngModel)]="formData.agree2" />
+          ฉันยอมรับ เงื่อนไขการใช้บริการทั้งหมด
+        </label>
+
+        <label>
+          <input type="checkbox" name="newsEmail" [(ngModel)]="formData.newsEmail" />
+          รับข่าวสารผ่านอีเมลของเว็บไซต์ และบริษัทในเครือ
+        </label>
+
+        <label>
+          <input type="checkbox" name="newsSMS" [(ngModel)]="formData.newsSMS" />
+          รับข่าวสารผ่านช่องทาง SMS ของเว็บไซต์ และบริษัทในเครือ
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary">สมัครสมาชิก</button>
+      <a routerLink="/" class="back-home">กลับสู่หน้าหลัก</a>
+    </form>
+  </div>
+</div>

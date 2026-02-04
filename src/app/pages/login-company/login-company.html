@@ -1,0 +1,55 @@
+<div class="login-page">
+  <!-- พื้นหลังรูปเฉียง -->
+  <div class="bg-image"></div>
+
+  <!-- ชั้นสีม่วงโปร่ง -->
+  <div class="overlay"></div>
+
+  <!-- โลโก้ -->
+  <div class="left-side">
+    <img src="assets/logo.png" alt="First Step Logo" class="logo" />
+  </div>
+
+  <!-- กล่องฟอร์ม -->
+  <div class="login-box">
+    <h2>สำหรับผู้ประกอบการ</h2>
+    <div class="dashed-line"></div>
+    <p>เข้าสู่ระบบด้วยอีเมล และ รหัสผ่าน</p>
+<div class="form-group">
+  <input
+    type="email"
+    placeholder="Email"
+    [(ngModel)]="userInput"
+    name="userInput"
+    required
+  />
+</div>
+
+<div class="form-group">
+  <input
+    type="password"
+    placeholder="Password"
+    [(ngModel)]="password"
+    name="password"
+    required
+  />
+</div>
+
+    <div class="remember-row">
+      <label class="remember-checkbox">
+        <input type="checkbox" checked />
+        <span class="checkmark"></span>
+        จดจำรหัสผ่าน
+      </label>
+      <a href="#" class="forgot-password">ลืมรหัสผ่าน</a>
+    </div>
+
+<button class="btn-primary" (click)="login()">เข้าสู่ระบบ</button>    <button class="btn-outline" routerLink="/register-company">สมัครสมาชิก</button>
+
+    <div class="divider">เข้าสู่ระบบผ่านโซเชียล</div>
+<button class="btn-social" (click)="openGoogleLogin()">Login Google</button>
+<button class="btn-social" (click)="openFacebookLogin()">Login Facebook</button>
+
+    <a routerLink="/" class="back-home">กลับสู่หน้าหลัก</a>
+  </div>
+</div>

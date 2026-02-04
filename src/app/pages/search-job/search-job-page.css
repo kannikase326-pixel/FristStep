@@ -1,0 +1,336 @@
+/* 🟣 พื้นหลังและ Layout หลัก */
+.search-job-container {
+  padding: 40px 80px;
+  background: #f7f5fc;
+  font-family: "Prompt", sans-serif;
+}
+
+/* 🔹 หัวข้อ */
+h2 {
+  text-align: center;
+  color: #3a2d7d;
+  margin-bottom: 25px;
+}
+
+/* 🔍 กล่องกรองการค้นหา */
+.search-filters {
+  background: #efe9ff;       /* ✅ สีเดิมของคุณ */
+  padding: 40px 80px;
+  border-radius: 0;           /* ❌ ไม่ต้องมีมุมโค้ง */
+  width: 100vw;               /* ✅ กินเต็มหน้าจอแนวนอน */
+  margin-left: calc(-50vw + 50%); /* ✅ ดันให้ขยายพอดีขอบจอ */
+  box-shadow: none;           /* ❌ ไม่ต้องมีเงา */
+  font-family: "Prompt", sans-serif;
+  box-sizing: border-box;
+}
+
+
+/* 🔹 Grid layout */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 25px;
+}
+
+/* 🔖 Label */
+.filter-item label {
+  display: block;
+  margin-bottom: 6px;
+  color: #3a2d7d;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* 🧩 ช่องกรอกข้อมูล */
+.filter-item input,
+.filter-item select {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid #c9bdf2;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  box-sizing: border-box;
+}
+
+/* 🔹 input[type=date] */
+.filter-item input[type="date"] {
+  padding-right: 10px;
+  font-family: inherit;
+}
+
+/* 🔸 Hover/Focus */
+.filter-item input:hover,
+.filter-item select:hover {
+  border-color: #a688fa;
+  background: #fdfcff;
+}
+
+.filter-item input:focus,
+.filter-item select:focus {
+  border-color: #8d73f2;
+  box-shadow: 0 0 6px rgba(162, 132, 227, 0.4);
+  background-color: #fbfaff;
+}
+
+/* 🎯 ลูกศร select — แก้เหลือลูกศรเดียว */
+.filter-item select {
+  appearance: none;        /* ✅ ซ่อนลูกศรของ browser */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #a284e3 50%),
+                    linear-gradient(135deg, #a284e3 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 3px),
+                       calc(100% - 13px) calc(1em + 3px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  color: #3a2d7d;
+}
+
+/* 🟣 ปุ่มค้นหา (ย้ายไปแถวล่าง) */
+.btn-search-container {
+  display: flex;
+  justify-content: flex-end;  /* ให้ปุ่มอยู่ขวา */
+  align-items: flex-end;
+  grid-column: 1 / -1;        /* ✅ ให้กินเต็มความกว้างแถว */
+  margin-top: 15px;
+}
+
+.btn-search {
+  background: #a284e3;
+  color: #fff;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  height: 48px;
+}
+
+.btn-search:hover {
+  background: #8d73f2;
+}
+
+/* 📱 Responsive */
+@media (max-width: 992px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-search-container {
+    justify-content: center;
+  }
+}
+
+/* 🕑 ส่วน "รับสมัครด่วน" */
+.urgent-section {
+  padding: 25px 35px;
+  border-radius: 16px;
+  margin: 40px auto;
+  max-width: 1300px;
+  font-family: "Prompt", sans-serif;
+}
+
+.urgent-section h3 {
+  color: #3a2d7d;
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* 🔹 กล่องแต่ละงาน */
+.urgent-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 18px 25px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  transition: 0.2s;
+}
+
+.urgent-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+/* 🔹 โลโก้บริษัท */
+.urgent-logo img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-right: 20px;
+}
+
+/* 🔹 ข้อมูลฝั่งซ้าย */
+.urgent-info {
+  flex: 1;
+}
+
+.urgent-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.urgent-info h4 {
+  color: #222;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.urgent-info p {
+  color: #777;
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+/* 🔴 ป้าย “รับสมัครด่วน” */
+.urgent-badge {
+  background: #f95d5d;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* 🔘 ปุ่มสมัครงาน */
+.btn-apply {
+  background: #f37575;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-apply:hover {
+  background: #e75b5b;
+}
+
+/* 🔴 ปุ่มสมัครงาน */
+.btn-apply {
+  background: #eb6b6b;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 10px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-apply:hover {
+  background: #d85c5c;
+}
+/*เปิด*/
+/* 🔹 Layout การ์ดทั้งหมด */
+.job-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 👉 บังคับให้มี 3 การ์ดต่อแถว */
+  gap: 24px; /* ระยะห่างระหว่างการ์ด */
+  margin-top: 20px;
+}
+
+/* 🔸 การ์ดแต่ละใบ */
+.job-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  font-family: "Prompt", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔸 ปุ่มสมัคร */
+.btn-apply {
+  background: #f37575;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  align-self: flex-start;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-apply:hover {
+  background: #e14e4e;
+}
+
+
+/* 🟣 ปุ่มค้นหา — อยู่ล่างสุดของฟอร์ม */
+.btn-search-container {
+  display: flex;
+  justify-content: flex-end;   /* ให้ปุ่มอยู่ขวา */
+  grid-column: 1 / -1;         /* ให้กินเต็มทั้งแถว (ใต้ชื่อสถานศึกษา) */
+  margin-top: 10px;
+}
+
+/* 🟣 ปุ่มค้นหาให้เรียงใน grid */
+.btn-search {
+  background: #e35656;      /* 🔴 สีแดงตามภาพ */
+  color: #fff;
+  border: none;
+              /* ✅ เต็มช่องเหมือน input */
+  height: 48px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-search:hover {
+  background: #d13d4f;      /* 🔴 สีเข้มขึ้นตอน hover */
+}
+
+
+/* 🎯 ลูกศร select — เหลืออันเดียว สีม่วง */
+.filter-item select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #a284e3 50%),
+                    linear-gradient(135deg, #a284e3 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 3px),
+                       calc(100% - 13px) calc(1em + 3px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  color: #3a2d7d;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .btn-search-container {
+    justify-content: center; /* ปุ่มอยู่กลางเมื่อจอแคบ */
+  }
+}

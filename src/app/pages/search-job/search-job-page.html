@@ -1,0 +1,124 @@
+<app-navbar></app-navbar>
+
+<div class="search-job-container">
+  <h2>ค้นหานักศึกษาฝึกงาน</h2>
+
+<!-- 🔍 กล่องค้นหา -->
+<div class="search-filters">
+  <div class="filter-grid">
+    <!-- แถวที่ 1 -->
+    <div class="filter-item">
+      <label>ตำแหน่งที่สนใจ</label>
+      <input type="text" placeholder="เช่น โปรแกรมเมอร์">
+    </div>
+
+    <div class="filter-item">
+      <label>จังหวัดที่สนใจ</label>
+      <input type="text" placeholder="พิมพ์ จังหวัด">
+    </div>
+
+    <div class="filter-item">
+      <label>ช่วงที่เริ่มฝึกงาน</label>
+      <input type="date">
+    </div>
+
+    <!-- แถวที่ 2 -->
+    <div class="filter-item">
+      <label>ทักษะความสามารถ</label>
+      <input type="text" placeholder="พิมพ์ ทักษะ">
+    </div>
+
+    <div class="filter-item">
+      <label>การเดินทาง</label>
+      <select>
+        <option>เลือกการเดินทาง</option>
+        <option>เดินทางได้</option>
+        <option>ใกล้บ้าน</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label>ชื่อสถานศึกษา</label>
+      <input type="text" placeholder="ชื่อมหาวิทยาลัย / วิทยาลัย">
+    </div>
+
+    <!-- แถวที่ 3 -->
+    <div class="filter-item">
+      <label>รูปแบบการทำงาน</label>
+      <select>
+        <option>เลือกแบบการทำงาน</option>
+        <option>On-site</option>
+        <option>Hybrid</option>
+        <option>Remote</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label>ระดับการศึกษา</label>
+      <select>
+        <option>เลือกระดับการศึกษา</option>
+        <option>ปวช.</option>
+        <option>ปวส.</option>
+        <option>ปริญญาตรี</option>
+      </select>
+    </div>
+
+    <!-- ✅ ปุ่มค้นหา — ย้ายมาแถวล่างสุด -->
+    <div class="filter-item">
+  <label style="opacity: 0;">ค้นหา</label>
+  <button class="btn-search">ค้นหา</button>
+</div>
+  </div>
+</div>
+ <!-- ✅ ปิด search-filters ก่อน -->
+ <!-- 🟢 ย้ายส่วนนี้ออกมาอยู่นอกกล่องม่วง -->
+<!-- 🔴 งานด่วน -->
+<div class="urgent-section">
+  <h3>รับสมัครด่วน</h3>
+  <div class="urgent-list">
+    <div class="urgent-card" *ngFor="let job of urgentJobs">
+      <!-- โลโก้บริษัท -->
+      <div class="urgent-logo">
+        <img [src]="job.logo || 'assets/default-logo.png'" alt="โลโก้บริษัท" />
+      </div>
+
+      <!-- ข้อมูลบริษัท -->
+      <div class="urgent-info">
+        <div class="urgent-title-row">
+          <h4>{{ job.title }}</h4>
+          <span class="urgent-badge">รับสมัครด่วน</span>
+        </div>
+        <p>{{ job.company }}</p>
+        <p>สถานที่ปฏิบัติ: {{ job.location }}</p>
+      </div>
+
+      <!-- ปุ่มสมัคร -->
+      <button class="btn-apply" (click)="apply(job.title)">สมัครงาน</button>
+    </div>
+  </div>
+</div>
+
+<!-- 👩‍💻 งานทั่วไป -->
+<h3 class="section-title">เปิดรับนักศึกษาฝึกงาน</h3>
+
+<div class="job-list">
+  <div class="job-card" *ngFor="let job of jobs">
+    <div class="job-header">
+      <img [src]="job.avatar" alt="avatar" class="avatar" />
+      <div class="job-info">
+        <h4>{{ job.title }}</h4>
+        <p class="company">กำลังมองหานักศึกษาฝึกงาน</p>
+      </div>
+    </div>
+
+    <div class="job-detail">
+      <p><strong>ช่วงฝึกงาน:</strong> {{ job.period }}</p>
+      <p><strong>ระดับการศึกษา:</strong> {{ job.education }}</p>
+      <p><strong>สาขาวิชา:</strong> {{ job.major }}</p>
+      <p><strong>จังหวัดที่สนใจ:</strong> {{ job.province }}</p>
+    </div>
+
+    <button class="btn-apply" (click)="apply(job.title)">ดูข้อมูลเพิ่มเติม</button>
+  </div>
+</div>
+

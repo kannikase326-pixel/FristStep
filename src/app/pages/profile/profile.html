@@ -1,0 +1,127 @@
+<app-navbar></app-navbar>
+
+<div class="profile-page">
+<section class="profile-header new-style">
+  <!-- ===== โปรไฟล์ส่วนหัว ===== -->
+  <div class="profile-info">
+    <div class="avatar">
+       <img [src]="profileImage || 'assets/avatar.png'" alt="avatar" />
+      <label class="upload-btn">📷</label>
+    </div>
+
+    <div class="details">
+      <h2>อรณิชา บุญธรรมกุล</h2>
+      <p>🏠 บ้านนา นครนายก</p>
+      <p>✉️ user001@demo.co</p>
+      <div class="btn-group">
+        <button class="btn-edit">แก้ไข</button>
+        <button class="btn-share">แชร์</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-privacy">
+    <p class="privacy-label">ระดับการเปิดเผยไฟล์ ➜</p>
+    <p class="privacy-note">ผู้ประกอบการไม่สามารถมองเห็นโปรไฟล์ของคุณ</p>
+  </div>
+</section>
+
+<!-- Content -->
+  <div class="profile-content new-layout">
+
+    <!-- ฝั่งซ้าย -->
+    <div class="left-cards">
+      <div class="card">
+        <h3>ข้อมูลส่วนตัวโดยสรุป</h3>
+        <p>เพิ่มข้อมูลส่วนตัวโดยสรุปในโปรไฟล์ของคุณ...</p>
+        <button>เพิ่มข้อมูลโดยสรุป</button>
+      </div>
+
+      <div class="card">
+        <h3>ข้อมูลการศึกษา</h3>
+        <p>เชิญอัปโหลดวุฒิการศึกษา...</p>
+        <button>เพิ่มข้อมูลการศึกษา</button>
+      </div>
+
+      <div class="card">
+        <h3>ทักษะ</h3>
+        <p>เพิ่มทักษะเพื่อให้ผู้ประกอบการรู้ความสามารถของคุณ...</p>
+        <button>เพิ่มทักษะอื่นๆ</button>
+      </div>
+
+      <div class="card">
+        <h3>เรซูเม่</h3>
+        <p>อัปโหลดเรซูเม่เพื่อเพิ่มโอกาสในการสมัครงาน...</p>
+        <button>เพิ่มเรซูเม่</button>
+      </div>
+
+      <div class="card job-info">
+        <h3>เกี่ยวกับตำแหน่งงานต่อไปของคุณ</h3>
+        <dl>
+          <div class="job-item">
+            <dt>วันที่สามารถเริ่มงานได้</dt>
+            <dd>ไม่ระบุ</dd>
+          </div>
+          <div class="job-item">
+            <dt>ประเภทการจ้างงานที่ต้องการ</dt>
+            <dd>ไม่ระบุ</dd>
+          </div>
+          <div class="job-item">
+            <dt>สถานที่ทำงานที่ต้องการ</dt>
+            <dd>ไม่ระบุ</dd>
+          </div>
+          <div class="job-item">
+            <dt>สิทธิการทำงานที่ถูกต้องตามกฎหมาย ไทย</dt>
+            <dd>ไม่ระบุ</dd>
+          </div>
+          <div class="job-item">
+            <dt>เงินเดือนที่คาดหวัง</dt>
+            <dd>ไม่ระบุ</dd>
+          </div>
+          <div class="job-item">
+            <dt>สายงานที่สนใจ</dt>
+            <dd>งานไอที งานเทคโนโลยีสื่อสาร<br>งานโปรแกรมเมอร์</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ฝั่งขวา -->
+    <div class="right-section">
+      <div class="card">
+        <h3>ประวัติการทำงาน</h3>
+        <p>เพิ่มข้อมูลประสบการณ์การทำงานของคุณ...</p>
+        <button>เพิ่มตำแหน่งงาน</button>
+      </div>
+
+      <div class="card">
+        <h3>การรับรอง</h3>
+        <p>ไม่มีการรับรอง</p>
+        <button>ยืนยันประวัติการทำงาน</button>
+      </div>
+
+      <div class="card">
+        <h3>ใบอนุญาตหรือใบประกาศนียบัตร</h3>
+        <p>แสดงข้อมูลใบอนุญาตหรือใบประกาศนียบัตรของคุณ...</p>
+        <button>เพิ่มใบอนุญาต</button>
+      </div>
+
+      <div class="card">
+        <h3>ภาษา</h3>
+        <p>เพิ่มภาษาเพื่อดึงดูดผู้ประกอบการ...</p>
+        <button>เพิ่มภาษา</button>
+      </div>
+
+  <!-- กล่องความสมบูรณ์ของโปรไฟล์ -->
+  <div class="profile-progress">
+    <h3>ความสมบูรณ์ของโปรไฟล์</h3>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 45%;"></div>
+    </div>
+    <p>ไอเดียโปรไฟล์สมบูรณ์ของคุณให้ผู้ประกอบการเห็นมากขึ้น</p>
+    <button>เพิ่มตำแหน่งงานล่าสุด</button>
+    <a href="#" class="next-tips">เหลืออีกนิด!</a>
+  </div>
+
+  </div>
+</div>

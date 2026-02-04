@@ -1,0 +1,230 @@
+/* ===== พื้นหลังหลัก ===== */
+.login-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+  background: #6a43a2; /* เผื่อกรณีรูปโหลดไม่ทัน */
+}
+
+/* ===== พื้นหลังรูปภาพเฉียงด้านขวา ===== */
+.bg-image {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/bg-students.png") no-repeat center right;
+  background-size: cover; /* ให้รูปเต็มหน้าจอแน่นขึ้น */
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 15% 100%);
+  opacity: 0.95;
+  z-index: 1;
+}
+
+
+/* ===== ชั้นสีม่วงโปร่งด้านซ้าย ===== */
+.overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  background-color: #6a43a2;
+  clip-path: polygon(0 0, 65% 0, 40% 100%, 0% 100%);
+  z-index: 2;
+}
+
+/* ===== โลโก้ ===== */
+.left-side {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  z-index: 3;
+}
+
+.left-side .logo {
+  width: 120px;
+  height: auto;
+  opacity: 0.95;
+}
+
+/* ===== กล่องฟอร์ม ===== */
+.login-box {
+  position: relative;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 40px 50px;
+  width: 400px;
+  margin-right: 8%;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* ===== หัวข้อ ===== */
+.login-box h2 {
+  color: #5c3bb6;
+  font-weight: bold;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  /*border-bottom: 2px dashed #c9b7ef; /* เส้นประสีม่วงอ่อน */
+  display: inline-block; /* ให้เส้นยาวพอดีกับข้อความ */
+}
+.dashed-line {
+  border-top: 2px dashed #c9b7ef;
+  margin: 10px 0 20px 0;
+}
+
+.login-box p {
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* ===== ช่องกรอกข้อมูล ===== */
+.form-group {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #f8f8f8;
+  outline: none;
+}
+
+/* ===== ส่วนจดจำรหัสผ่าน ===== */
+.remember-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0 20px;
+}
+
+.remember-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: #555;
+  cursor: pointer;
+  user-select: none;
+  padding-left: 30px;
+  font-size: 15px;
+}
+
+.remember-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.remember-checkbox .checkmark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  background-color: #ddd;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.remember-checkbox:hover .checkmark {
+  background-color: #bfa4df;
+}
+
+.remember-checkbox input:checked ~ .checkmark {
+  background-color: #5B2E91;
+}
+
+.remember-checkbox .checkmark::after {
+  content: "✓";
+  position: absolute;
+  display: none;
+  color: white;
+  font-size: 13px;
+  left: 4px;
+  top: 1px;
+}
+
+.remember-checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+/* ===== ลืมรหัสผ่าน ===== */
+.forgot-password {
+  color: #5B2E91;
+  text-decoration: underline;
+  font-weight: 700;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.forgot-password:hover {
+  color: #3a176e;
+}
+
+/* ===== ปุ่มหลัก ===== */
+.btn-primary {
+  width: 100%;
+  background: #6c4ed8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-outline {
+  width: 100%;
+  background: transparent;
+  color: #6c4ed8;
+  border: 2px solid #6c4ed8;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* ===== เส้นแบ่ง ===== */
+.divider {
+  margin: 25px 0 15px;
+  color: #888;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+/* ===== ปุ่มโซเชียล ===== */
+.btn-social {
+  width: 100%;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ===== กลับหน้าหลัก ===== */
+.back-home {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #6c4ed8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  text-align: right;
+}
+
+.back-home:hover {
+  color: #b47cff;
+  text-decoration: underline;
+}
